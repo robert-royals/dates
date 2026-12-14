@@ -1,0 +1,45 @@
+Month and century offsets.
+
+We'll take the (year mod 100)*5/4 + day (mod 7) and then modify it with a century and a month modifier.
+To work out our modifiers we'll take some examples.
+
+strftime("%A") is text for weekday
+.weekday() gives us a number (0-6) but we'll add 2 to get our numbering system.
+
+Sunday: 1
+Monday: 2
+Tuesday: 3
+Wednesday: 4
+Thursday: 5
+Friday: 6
+Saturday: 7 (0)
+
+Month offsets:
+jan: 0
+feb: 3
+mar: 3
+apr: 6
+may: 1
+jun: 4
+jul: 6
+aug: 2
+sep: 5
+oct: 0
+nov: 3
+dec: 5
+
+Century offsets:
+1701: 0
+1801: 5
+1901: 3
+2001: 2
+
+date(1600, 1, 1) + timedelta(days=random.randint(0, 292193))
+
+Examples:
+1887 nov 5
+
+87 -> 3
+18, 87 -> 3 + 1: 4
+    34 -> 6
+nov=3 so: 6 + 3 + 5 = 0 (saturday)
